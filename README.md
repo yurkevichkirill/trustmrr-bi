@@ -26,7 +26,12 @@
 
 ## Быстрый запуск
 
-Все команды выполняются из каталога `app/`.
+```bash
+git clone git@github.com:yurkevichkirill/trustmrr-bi.git
+cd trustmrr-bi
+```
+
+Все команды ниже выполняются из корня репозитория.
 
 ### 1. Параметры окружения
 
@@ -75,7 +80,9 @@ docker compose exec backend php bin/console app:user:create-admin admin@example.
 
 ### 4. Загрузка данных
 
-Импорт снимка из файлов выгрузки TrustMRR (JSONL). Файлы лежат в каталоге `data/raw` рядом с `app/`:
+Есть два способа: синхронизация с TrustMRR по ключу API или импорт снимка из файлов выгрузки
+(JSONL). Файлы выгрузки в репозиторий не входят: условия API TrustMRR разрешают публиковать только
+агрегаты. В примере они лежат в каталоге `../data/raw` рядом с репозиторием:
 
 ```bash
 make import LIST=../data/raw/list/2026-11-23.jsonl \
