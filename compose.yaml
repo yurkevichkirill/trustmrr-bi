@@ -1,0 +1,175 @@
+# BI-система анализа рынка интернет-стартапов (TrustMRR) — окружение Docker Compose.
+# Эксплуатация: cp .env.example .env && docker compose up -d --build
+# Разработка (исходники backend монтируются в контейнеры):
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d
+name: trustmrr-bi
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: docker/backend/Dockerfile
+    target: prod
+  image: trustmrr-backend:1.0
+  env_file: .env
+  environment:
+    SERVER_NAME: ":8000"
+    XDG_CONFIG_HOME: /tmp/caddy/config
+    XDG_DATA_HOME: /tmp/caddy/data
+    DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?serverVersion=17&charset=utf8
+    REDIS_URL: redis://redis:6379
+    KAFKA_BROKERS: kafka:9092
+    MESSENGER_TRANSPORT_DSN: redis://redis:6379/messages
+  volumes:
+    - jwtkeys:/app/config/jwt   # ключи подписи JWT создаются при первом запуске и общие для процессов
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    kafka-init: { condition: service_completed_successfully }
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB}", "-U", "${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:4.1.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      retries: 12
+    ports: ["29092:29092"]
+    volumes: [kafkadata:/var/lib/kafka/data]
+
+  # Создание топиков и DLT (идемпотентно)
+  kafka-init:
+    image: apache/kafka:4.1.1
+    depends_on:
+      kafka: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "/init/create-topics.sh"]
+    volumes: [./docker/kafka:/init:ro]
+    restart: "no"
+
+  backend:
+    <<: *backend
+    ports: ["8080:8000"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8000/health >/dev/null || exit 1"]
+      interval: 15s
+      retries: 5
+
+  backend-consumer:
+    <<: *backend
+    depends_on:
+      backend: { condition: service_healthy }   # схема БД создаётся миграциями при запуске backend
+    healthcheck:
+      # фоновый процесс: проверяется, что команда запущена (встроенная проверка FrankenPHP здесь не подходит)
+      test: ["CMD-SHELL", "pgrep -f 'kafka:consume' >/dev/null"]
+      interval: 30s
+    command: ["php", "bin/console", "app:kafka:consume", "--all"]
+
+  backend-messenger:
+    <<: *backend
+    depends_on:
+      backend: { condition: service_healthy }   # схема БД создаётся миграциями при запуске backend
+    healthcheck:
+      # фоновый процесс: проверяется, что команда запущена (встроенная проверка FrankenPHP здесь не подходит)
+      test: ["CMD-SHELL", "pgrep -f 'messenger:consume async' >/dev/null"]
+      interval: 30s
+    command: ["php", "bin/console", "messenger:consume", "async", "--time-limit=3600"]
+
+  backend-scheduler:
+    <<: *backend
+    depends_on:
+      backend: { condition: service_healthy }   # схема БД создаётся миграциями при запуске backend
+    healthcheck:
+      # фоновый процесс: проверяется, что команда запущена (встроенная проверка FrankenPHP здесь не подходит)
+      test: ["CMD-SHELL", "pgrep -f 'scheduler_default' >/dev/null"]
+      interval: 30s
+    command: ["php", "bin/console", "messenger:consume", "scheduler_default", "--time-limit=3600"]
+
+  # Аналитический сервис (Python): trustmrr.sync.completed → пересчёт моделей → события аналитики
+  analytics:
+    build:
+      context: ./analytics
+    image: trustmrr-analytics:1.0
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_GROUP_ID: analytics-worker
+      METRICS_PORT: 9100
+      LOG_LEVEL: INFO
+    depends_on:
+      postgres: { condition: service_healthy }
+      kafka-init: { condition: service_completed_successfully }
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-m", "trustmrr_analytics.health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+
+  # Клиентская часть (SPA): статика Next.js в nginx, /api и /health проксируются на backend
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    image: trustmrr-frontend:dev
+    ports: ["8081:80"]
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: [./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro, promdata:/prometheus]
+    ports: ["9091:9090"]
+    depends_on: [backend, analytics]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: [./docker/grafana/provisioning:/etc/grafana/provisioning:ro, grafanadata:/var/lib/grafana]
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+volumes:
+  jwtkeys:
+  pgdata:
+  kafkadata:
+  promdata:
+  grafanadata:

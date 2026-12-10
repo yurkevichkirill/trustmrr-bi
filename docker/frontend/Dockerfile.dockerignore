@@ -1,0 +1,10 @@
+# Контекст сборки — app/; в образ frontend нужны только исходники клиента и конфигурация nginx
+*
+!frontend
+!docker/frontend
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/screenshots
+frontend/coverage
+frontend/*.tsbuildinfo

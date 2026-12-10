@@ -1,0 +1,1621 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "BI-\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u0430\u043d\u0430\u043b\u0438\u0437\u0430 \u0440\u044b\u043d\u043a\u0430 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442-\u0441\u0442\u0430\u0440\u0442\u0430\u043f\u043e\u0432 (TrustMRR)",
+        "description": "REST API \u0441\u0435\u0440\u0432\u0435\u0440\u043d\u043e\u0439 \u0447\u0430\u0441\u0442\u0438. \u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u2014 JWT (Bearer), \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u2014 refresh-\u0442\u043e\u043a\u0435\u043d \u0432 httpOnly-cookie.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/admin/sync-runs": {
+            "get": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "get_app_admin_admin_syncruns",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "post_app_admin_admin_startsync",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/admin/models/{code}": {
+            "put": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "put_app_admin_admin_updatemodel",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "FAIR_PRICE|SEGMENTS",
+                            "enum": [
+                                "FAIR_PRICE",
+                                "SEGMENTS"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModelParamsRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/admin/integrity-rules": {
+            "get": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "get_app_admin_admin_rules",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/admin/integrity-rules/{code}": {
+            "patch": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "patch_app_admin_admin_togglerule",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "R\\d{2}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/admin/users": {
+            "get": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "get_app_admin_admin_users",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "role",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/admin/users/{id}": {
+            "delete": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "delete_app_admin_admin_deleteuser",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+                ],
+                "operationId": "patch_app_admin_admin_updateuser",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/analytics/market": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-06: \u0434\u0430\u0448\u0431\u043e\u0440\u0434 \u0440\u044b\u043d\u043a\u0430.",
+                "operationId": "get_app_analytics_analytics_market",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/analytics/trends": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-07: \u0442\u0435\u043d\u0434\u0435\u043d\u0446\u0438\u0438 \u043f\u043e \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u0430\u043c.",
+                "operationId": "get_app_analytics_analytics_trends",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/analytics/buyer-interest": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-08: \u0438\u043d\u0442\u0435\u0440\u0435\u0441 \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u0435\u0439.",
+                "operationId": "get_app_analytics_analytics_buyerinterest",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/analytics/compare": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-09: \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u0433\u0440\u0443\u043f\u043f.",
+                "operationId": "get_app_analytics_analytics_compare",
+                "parameters": [
+                    {
+                        "name": "groupBy",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "audience"
+                        }
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "multiple"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/segments": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-12: \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u044b.",
+                "operationId": "get_app_analytics_analytics_segments",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/segments/{number}/startups": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "operationId": "get_app_analytics_analytics_segmentstartups",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "number",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/models": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "summary": "UC-16: \u043a\u0430\u0447\u0435\u0441\u0442\u0432\u043e \u043c\u043e\u0434\u0435\u043b\u0435\u0439.",
+                "operationId": "get_app_analytics_analytics_models",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/models/{code}/runs": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "operationId": "get_app_analytics_analytics_runs",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "FAIR_PRICE|SEGMENTS",
+                            "enum": [
+                                "FAIR_PRICE",
+                                "SEGMENTS"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/model-runs/{id}": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+                ],
+                "operationId": "get_app_analytics_analytics_run",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/anomalies": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u043e\u043c\u0430\u043b\u0438\u0438"
+                ],
+                "summary": "UC-10: \u0440\u0435\u0435\u0441\u0442\u0440 \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439.",
+                "operationId": "get_app_anomaly_anomaly_list",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "score"
+                        }
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "desc"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/anomalies/{id}": {
+            "get": {
+                "tags": [
+                    "\u0410\u043d\u043e\u043c\u0430\u043b\u0438\u0438"
+                ],
+                "operationId": "get_app_anomaly_anomaly_get",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "\u0410\u043d\u043e\u043c\u0430\u043b\u0438\u0438"
+                ],
+                "summary": "UC-11: \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u0438\u043b\u0438 \u043e\u0442\u043a\u043b\u043e\u043d\u0438\u0442\u044c \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u044e (\u0442\u043e\u043b\u044c\u043a\u043e \u0432 \u0441\u0442\u0430\u0442\u0443\u0441\u0435 NEW, \u0438\u043d\u0430\u0447\u0435 409).",
+                "operationId": "patch_app_anomaly_anomaly_review",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReviewRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "tags": [
+                    "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+                ],
+                "operationId": "post_app_auth_auth_register",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u0441\u043e\u0437\u0434\u0430\u043d \u0441 \u0440\u043e\u043b\u044c\u044e ROLE_ANALYST"
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+                ],
+                "operationId": "post_app_auth_auth_login",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/refresh": {
+            "post": {
+                "tags": [
+                    "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+                ],
+                "operationId": "post_app_auth_auth_refresh",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "tags": [
+                    "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+                ],
+                "operationId": "post_app_auth_auth_logout",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "tags": [
+                    "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+                ],
+                "operationId": "get_app_auth_auth_me",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/startups": {
+            "get": {
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+                ],
+                "summary": "UC-03: \u043a\u0430\u0442\u0430\u043b\u043e\u0433 \u0441 \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u043c\u0438, \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u043e\u0439 \u0438 \u043f\u0430\u0433\u0438\u043d\u0430\u0446\u0438\u0435\u0439. \u0413\u043e\u0441\u0442\u044c \u0432\u0438\u0434\u0438\u0442 \u043a\u0430\u0442\u0430\u043b\u043e\u0433 \u0431\u0435\u0437 \u0430\u043d\u0430\u043b\u0438\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043f\u043e\u043b\u0435\u0439.",
+                "operationId": "get_app_catalog_startup_list",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null,
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null,
+                            "maxLength": 64
+                        }
+                    },
+                    {
+                        "name": "onSale",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "minRevenue",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "maxRevenue",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "minPrice",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "maxPrice",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "minMultiple",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "maxMultiple",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null,
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "minGrowth",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "maxGrowth",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "audience",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null,
+                            "enum": [
+                                "B2B",
+                                "B2C"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "mobile",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "revenue",
+                            "enum": [
+                                "revenue",
+                                "price",
+                                "multiple",
+                                "growth",
+                                "name",
+                                "age",
+                                "fairRatio"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "desc",
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 20,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/startups/{slug}": {
+            "get": {
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+                ],
+                "summary": "UC-04: \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 \u0441\u0442\u0430\u0440\u0442\u0430\u043f\u0430.",
+                "operationId": "get_app_catalog_startup_card",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[A-Za-z0-9._~-]+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/startups/{slug}/fair-price": {
+            "get": {
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+                ],
+                "summary": "UC-05: \u043e\u0446\u0435\u043d\u043a\u0430 \u0441\u043f\u0440\u0430\u0432\u0435\u0434\u043b\u0438\u0432\u043e\u0439 \u0446\u0435\u043d\u044b.",
+                "operationId": "get_app_catalog_startup_fairprice",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[A-Za-z0-9._~-]+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/anomaly-types": {
+            "get": {
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+                ],
+                "summary": "\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a \u0442\u0438\u043f\u043e\u0432 \u0430\u043d\u043e\u043c\u0430\u043b\u0438\u0439 (\u043f\u043e\u0434\u043f\u0438\u0441\u043a\u0438, \u0444\u0438\u043b\u044c\u0442\u0440\u044b \u0440\u0435\u0435\u0441\u0442\u0440\u0430).",
+                "operationId": "get_app_catalog_startup_anomalytypes",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/categories": {
+            "get": {
+                "tags": [
+                    "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+                ],
+                "operationId": "get_app_catalog_startup_categories",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/watchlist": {
+            "get": {
+                "tags": [
+                    "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435"
+                ],
+                "operationId": "get_app_catalog_watchlist_list",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/watchlist/{slug}": {
+            "put": {
+                "tags": [
+                    "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435"
+                ],
+                "summary": "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 \u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438\u043b\u0438 \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0437\u0430\u043c\u0435\u0442\u043a\u0443.",
+                "operationId": "put_app_catalog_watchlist_save",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435"
+                ],
+                "operationId": "delete_app_catalog_watchlist_remove",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/subscriptions": {
+            "get": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "get_app_notification_notification_subscriptions",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "post_app_notification_notification_create",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SubscriptionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/subscriptions/{id}": {
+            "put": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "put_app_notification_notification_update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SubscriptionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "delete_app_notification_notification_delete",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "get_app_notification_notification_notifications",
+                "parameters": [
+                    {
+                        "name": "unread",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "size",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "nullable": true,
+                            "default": null
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/notifications/{id}/read": {
+            "post": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "post_app_notification_notification_read",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "\\d+"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/notifications/read-all": {
+            "post": {
+                "tags": [
+                    "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+                ],
+                "operationId": "post_app_notification_notification_readall",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/exchange-rates/latest": {
+            "get": {
+                "tags": [
+                    "\u041a\u0443\u0440\u0441\u044b \u0432\u0430\u043b\u044e\u0442"
+                ],
+                "summary": "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 USD \u041d\u0411 \u0420\u0411 (\u0434\u043b\u044f \u043f\u0435\u0440\u0435\u0441\u0447\u0451\u0442\u0430 \u0441\u0443\u043c\u043c \u0432 BYN \u043d\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0435).",
+                "operationId": "get_app_rates_exchangerate_latest",
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/{type}/export": {
+            "get": {
+                "tags": [
+                    "\u041e\u0442\u0447\u0451\u0442\u044b"
+                ],
+                "summary": "UC-15: \u0432\u044b\u0433\u0440\u0443\u0437\u043a\u0430 \u043e\u0442\u0447\u0451\u0442\u0430 \u0432 CSV \u0438\u043b\u0438 XLSX.",
+                "operationId": "get_app_report_report_export",
+                "parameters": [
+                    {
+                        "name": "format",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "xlsx"
+                        }
+                    },
+                    {
+                        "name": "groupBy",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "metric",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "nullable": true,
+                            "default": null
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "market|trends|compare",
+                            "enum": [
+                                "market",
+                                "trends",
+                                "compare"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": ""
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ModelParamsRequest": {
+                "properties": {
+                    "minRevenueUsd": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 100000,
+                        "minimum": 0
+                    },
+                    "anomalyKSigma": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 5,
+                        "minimum": 1
+                    },
+                    "minR2": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 1,
+                        "minimum": 0
+                    },
+                    "growthClipLowPct": {
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 50,
+                        "minimum": 0
+                    },
+                    "growthClipHighPct": {
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 100,
+                        "minimum": 50
+                    },
+                    "clusterCount": {
+                        "type": "integer",
+                        "nullable": true,
+                        "default": null,
+                        "maximum": 10,
+                        "minimum": 2
+                    }
+                },
+                "type": "object"
+            },
+            "UserUpdateRequest": {
+                "properties": {
+                    "role": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "enum": [
+                            "ROLE_ANALYST",
+                            "ROLE_ADMIN"
+                        ]
+                    },
+                    "status": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "enum": [
+                            "ACTIVE",
+                            "BLOCKED"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "ReviewRequest": {
+                "properties": {
+                    "decision": {
+                        "type": "string",
+                        "default": "",
+                        "enum": [
+                            "CONFIRM",
+                            "REJECT"
+                        ]
+                    },
+                    "comment": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 1000
+                    }
+                },
+                "type": "object"
+            },
+            "RegisterRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 180
+                    },
+                    "fullName": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 120,
+                        "minLength": 2
+                    },
+                    "password": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 72,
+                        "minLength": 8
+                    }
+                },
+                "type": "object"
+            },
+            "LoginRequest": {
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "password": {
+                        "type": "string",
+                        "default": ""
+                    }
+                },
+                "type": "object"
+            },
+            "StartupFilter": {
+                "properties": {
+                    "q": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 100
+                    },
+                    "category": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 64
+                    },
+                    "onSale": {
+                        "type": "boolean",
+                        "nullable": true,
+                        "default": null
+                    },
+                    "minRevenue": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "maxRevenue": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "minPrice": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "maxPrice": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "minMultiple": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "maxMultiple": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null,
+                        "minimum": 0
+                    },
+                    "minGrowth": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null
+                    },
+                    "maxGrowth": {
+                        "type": "number",
+                        "format": "float",
+                        "nullable": true,
+                        "default": null
+                    },
+                    "audience": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "enum": [
+                            "B2B",
+                            "B2C"
+                        ]
+                    },
+                    "mobile": {
+                        "type": "boolean",
+                        "nullable": true,
+                        "default": null
+                    },
+                    "sort": {
+                        "type": "string",
+                        "default": "revenue",
+                        "enum": [
+                            "revenue",
+                            "price",
+                            "multiple",
+                            "growth",
+                            "name",
+                            "age",
+                            "fairRatio"
+                        ]
+                    },
+                    "order": {
+                        "type": "string",
+                        "default": "desc",
+                        "enum": [
+                            "asc",
+                            "desc"
+                        ]
+                    },
+                    "page": {
+                        "type": "integer",
+                        "default": 1,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "size": {
+                        "type": "integer",
+                        "default": 20,
+                        "maximum": 100,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "SubscriptionRequest": {
+                "properties": {
+                    "anomalyType": {
+                        "type": "string",
+                        "default": "",
+                        "enum": [
+                            "OVERPRICED",
+                            "UNDERPRICED",
+                            "DATA_INCONSISTENCY",
+                            "EXTREME_GROWTH",
+                            "OUTLIER"
+                        ]
+                    },
+                    "category": {
+                        "type": "string",
+                        "nullable": true,
+                        "default": null,
+                        "maxLength": 64
+                    },
+                    "watchlistOnly": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "isActive": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "Bearer": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "security": [
+        {
+            "Bearer": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
+        },
+        {
+            "name": "\u0410\u043d\u0430\u043b\u0438\u0442\u0438\u043a\u0430"
+        },
+        {
+            "name": "\u0410\u043d\u043e\u043c\u0430\u043b\u0438\u0438"
+        },
+        {
+            "name": "\u0410\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f"
+        },
+        {
+            "name": "\u041a\u0430\u0442\u0430\u043b\u043e\u0433"
+        },
+        {
+            "name": "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435"
+        },
+        {
+            "name": "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
+        },
+        {
+            "name": "\u041a\u0443\u0440\u0441\u044b \u0432\u0430\u043b\u044e\u0442"
+        },
+        {
+            "name": "\u041e\u0442\u0447\u0451\u0442\u044b"
+        }
+    ]
+}

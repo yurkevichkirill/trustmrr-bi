@@ -1,0 +1,226 @@
+{
+ "title": "TrustMRR BI — технические метрики",
+ "uid": "trustmrr-bi",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "DS",
+    "type": "datasource",
+    "query": "prometheus"
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "HTTP-запросы в секунду",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 0
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (route) (rate(trustmrr_http_requests_total[5m]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Ошибки 5xx в секунду",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 0
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (route) (rate(trustmrr_http_requests_total{status=~\"5..\"}[5m]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Время ответа p95, с",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.95, sum by (le, route) (rate(trustmrr_http_request_duration_seconds_bucket[5m])))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "Запросы к внешним API",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (api, outcome) (rate(trustmrr_external_api_requests_total[5m]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Сообщения Kafka (backend)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 16
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (topic, outcome) (increase(trustmrr_kafka_messages_total[15m]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Сообщения Kafka (аналитика)",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 16
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (topic, outcome) (increase(trustmrr_analytics_kafka_messages_total[15m]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Бизнес-операции",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 24
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "sum by (event) (increase(trustmrr_business_events_total[1h]))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Пересчёт моделей p95, с",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 24
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "${DS}"
+   },
+   "targets": [
+    {
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(trustmrr_analytics_recalc_seconds_bucket[1h])))",
+     "refId": "A",
+     "legendFormat": "{{route}}{{api}}{{topic}}{{outcome}}{{event}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  }
+ ]
+}

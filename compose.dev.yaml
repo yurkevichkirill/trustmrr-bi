@@ -1,0 +1,18 @@
+# Режим разработки: образ backend с целью dev, исходники монтируются в контейнеры,
+# процессы работают от имени пользователя хоста (файлы var/ и vendor/ остаются доступны).
+# Запуск: docker compose -f compose.yaml -f compose.dev.yaml up -d
+x-dev: &dev
+  build: { target: dev }
+  image: trustmrr-backend:dev
+  user: "${UID:-1000}:${GID:-1000}"
+  environment:
+    APP_ENV: dev
+  volumes:
+    - ./backend:/app
+    - ./backend/config/jwt:/app/config/jwt
+
+services:
+  backend: *dev
+  backend-consumer: *dev
+  backend-messenger: *dev
+  backend-scheduler: *dev

@@ -1,0 +1,13 @@
+# Контекст сборки образа: только pyproject.toml и пакет trustmrr_analytics
+.venv/
+.pytest_cache/
+**/__pycache__/
+**/*.py[cod]
+tests/
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+*.md
+.env
+.env.*

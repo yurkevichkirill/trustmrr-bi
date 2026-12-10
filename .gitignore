@@ -1,0 +1,13 @@
+/.env
+backend/var/
+backend/vendor/
+backend/config/jwt/*.pem
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+analytics/.venv/
+__pycache__/
+
+# Выгрузки TrustMRR (условия API: публиковать только агрегаты) — тестовые фикстуры держим локально
+backend/tests/fixtures/*.jsonl
+analytics/tests/fixtures/*.csv

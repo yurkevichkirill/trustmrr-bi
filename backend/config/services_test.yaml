@@ -1,0 +1,9 @@
+# Тестовое окружение: события Kafka в HTTP-тестах пишутся в память (интеграция с Kafka — отдельный тест).
+services:
+    _defaults:
+        autowire: true
+        public: true
+    App\Tests\Support\InMemoryEventPublisher: ~
+    App\Shared\Kafka\EventPublisherInterface:
+        alias: App\Tests\Support\InMemoryEventPublisher
+        public: true

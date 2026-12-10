@@ -1,0 +1,21 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    session: false
+    http_method_override: false
+    handle_all_throwables: true
+    # Ответы на ошибки — RFC 9457 (application/problem+json), см. App\Shared\Http\ProblemDetailsListener
+    php_errors:
+        log: true
+    serializer:
+        default_context:
+            json_encode_options: !php/const JSON_UNESCAPED_UNICODE
+
+    cache:
+        app: cache.adapter.redis
+        default_redis_provider: '%env(REDIS_URL)%'
+
+when@test:
+    framework:
+        test: true
+        cache:
+            app: cache.adapter.array

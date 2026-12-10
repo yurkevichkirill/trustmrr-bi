@@ -1,0 +1,42 @@
+security:
+    # Пароли — BCrypt-хеш (задание п. 3.3.2), стоимость 12
+    password_hashers:
+        App\Auth\Entity\User:
+            algorithm: bcrypt
+            cost: 12
+
+    providers:
+        app_users:
+            entity:
+                class: App\Auth\Entity\User
+                property: email
+
+    # RBAC: администратор наследует права аналитика
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_ANALYST
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt)/
+            security: false
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_users
+            user_checker: App\Auth\Security\UserChecker
+            jwt: ~
+
+    access_control:
+        - { path: ^/api/auth/(register|login|refresh|logout)$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/doc, roles: PUBLIC_ACCESS }
+        - { path: ^/api/startups$, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/(categories|anomaly-types|exchange-rates/latest)$, methods: [GET], roles: PUBLIC_ACCESS }
+        - { path: ^/api/admin, roles: ROLE_ADMIN }
+        - { path: ^/api, roles: ROLE_ANALYST }
+
+when@test:
+    security:
+        password_hashers:
+            App\Auth\Entity\User:
+                algorithm: bcrypt
+                cost: 4

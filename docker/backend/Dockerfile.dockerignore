@@ -1,0 +1,10 @@
+# Контекст сборки — каталог app/; в образ backend попадают только его исходники
+*
+!backend/
+!docker/backend/
+backend/vendor/
+backend/var/
+backend/tests/
+backend/config/jwt/
+backend/.env.local
+backend/.phpunit.cache/

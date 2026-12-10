@@ -1,0 +1,34 @@
+# Клиенты внешних API: таймауты, ограниченные повторы при временных сбоях (задание п. 3.3.1).
+# RetryableHttpClient учитывает заголовок Retry-After (ответ 429 TrustMRR API).
+framework:
+    http_client:
+        scoped_clients:
+            trustmrr.client:
+                base_uri: 'https://trustmrr.com/api/v1/'
+                auth_bearer: '%env(default::TRUSTMRR_API_KEY)%'
+                headers: { Accept: 'application/json' }
+                timeout: 10
+                max_duration: 30
+                retry_failed:
+                    http_codes: [429, 500, 502, 503, 504]
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+            nbrb.client:
+                base_uri: 'https://api.nbrb.by/'
+                headers: { Accept: 'application/json' }
+                timeout: 5
+                max_duration: 10
+                retry_failed:
+                    http_codes: [500, 502, 503, 504]
+                    max_retries: 3
+                    delay: 500
+                    multiplier: 2
+
+    # Лимит TrustMRR API — 10 запросов в минуту на ключ. Один запрос раз в 7 с (≈ 8,6 в минуту) — с запасом;
+    # состояние лимитера в Redis общее для всех процессов backend.
+    rate_limiter:
+        trustmrr_api:
+            policy: token_bucket
+            limit: 1
+            rate: { interval: '7 seconds', amount: 1 }

@@ -1,0 +1,22 @@
+framework:
+    messenger:
+        failure_transport: failed
+        transports:
+            # Локальная очередь фоновых задач backend (Redis). Межсервисные события — только Kafka.
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                retry_strategy:
+                    max_retries: 3
+                    delay: 60000
+                    multiplier: 2
+            # Сообщения, не обработанные после повторов (просмотр: messenger:failed:show)
+            failed: '%env(MESSENGER_TRANSPORT_DSN)%_failed'
+        routing:
+            App\Sync\Message\RunSync: async
+
+when@test:
+    framework:
+        messenger:
+            transports:
+                async: 'in-memory://'
+                failed: 'in-memory://'

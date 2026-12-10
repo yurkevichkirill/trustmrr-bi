@@ -1,0 +1,26 @@
+# Логи — JSON в stdout/stderr контейнера (сбор средствами Docker), с идентификатором корреляции.
+monolog:
+    channels: [deprecation, business, integration, kafka]
+
+    handlers:
+        main:
+            type: stream
+            path: php://stderr
+            level: '%env(default:log_level_default:LOG_LEVEL)%'
+            formatter: monolog.formatter.json
+            channels: ['!event', '!doctrine', '!deprecation']
+        deprecation:
+            type: 'null'
+            channels: [deprecation]
+
+parameters:
+    log_level_default: info
+
+when@test:
+    monolog:
+        handlers:
+            main:
+                type: stream
+                path: '%kernel.logs_dir%/%kernel.environment%.log'
+                level: debug
+                channels: ['!event']
